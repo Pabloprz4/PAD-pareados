@@ -143,6 +143,7 @@ fun HomeScreen(
                 .padding(top = 32.dp, bottom = 12.dp)
         )
 
+        // en inicio solo salen misiones pendientes de museos ya visitados
         val pendientes = state.museos
             .filter { it.id in state.progreso.museosVisitados }
             .flatMap { museo ->

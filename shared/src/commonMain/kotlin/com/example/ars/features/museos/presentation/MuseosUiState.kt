@@ -33,6 +33,7 @@ data class MuseosUiState(
             0f
         }
 
+    // buscamos las fichas a partir de los ids guardados en la partida
     val obrasConseguidas: List<Obra>
         get() = progreso.obrasEscaneadas.mapNotNull { obraId ->
             obras.firstOrNull { obra ->

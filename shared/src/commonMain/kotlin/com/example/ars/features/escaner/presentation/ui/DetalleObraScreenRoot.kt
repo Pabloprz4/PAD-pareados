@@ -38,6 +38,7 @@ fun DetalleObraScreenRoot(
             }
             TextButton(onClick = onCerrar) { Text(stringResource(Res.string.museo_cerrar)) }
         }
+        // también comprobamos el acceso si se llega directamente a la ficha
         obra.id !in estado.progreso.obrasEscaneadas || museo.id !in estado.progreso.museosVisitados -> Column(modifier = Modifier.padding(20.dp)) {
             Text(stringResource(Res.string.obra_escanear))
             TextButton(onClick = onCerrar) { Text(stringResource(Res.string.museo_cerrar)) }

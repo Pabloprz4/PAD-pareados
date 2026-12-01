@@ -87,6 +87,7 @@ fun App(
 
     val idiomaPreferido = settingsState.idioma
     LaunchedEffect(idiomaPreferido, settingsState.cargando) {
+        // esperamos al idioma guardado antes de aplicarlo
         if (!settingsState.cargando) {
             onIdiomaCambiado(idiomaPreferido)
             cambiarIdiomaLocale(idiomaPreferido)
@@ -188,6 +189,7 @@ private fun NavegacionArs(
                 )
             }
 
+            // en escritorio no pasamos lector, así que no creamos el escáner
             val escanerViewModel = if (onLeerQr != null) {
                 viewModel {
                     EscanerViewModel(
@@ -272,6 +274,7 @@ private fun NavegacionArs(
                                         Route.Colecciones
                                 }
 
+                                // al cambiar de pestaña dejamos inicio debajo para poder volver
                                 if (item != selectedItem) {
                                     navController.navigate(destino) {
                                         popUpTo<Route.Home>()
@@ -305,6 +308,7 @@ private fun NavegacionArs(
                                         CuentaAction.LimpiarFormulario
                                     )
 
+                                    // si abrimos cuenta desde otra pantalla, volver como invitado nos lleva atrás
                                     if (
                                         navController.previousBackStackEntry != null
                                     ) {
@@ -339,6 +343,7 @@ private fun NavegacionArs(
                                 viewModel = primeraCriaturaViewModel,
                                 onEleccionCompletada = {
                                     navController.navigate(Route.Home) {
+                                        // quitamos la elección de la pila para no volver al pulsar atrás
                                         popUpTo<Route.PrimeraCriatura> {
                                             inclusive = true
                                         }

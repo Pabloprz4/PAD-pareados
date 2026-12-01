@@ -24,6 +24,7 @@ class ObtenerCatalogoMuseosUseCase(
             } else {
                 val obras = catalogoRepository.obtenerObras()
                 val progreso = obtenerProgresoUseCase().getOrThrow()
+                // calculamos los contadores con el catálogo y la partida guardada
                 Result.success(museos.map { museo ->
                     val obrasMuseo = obras.filter { it.museoId == museo.id }
                     museo.copy(

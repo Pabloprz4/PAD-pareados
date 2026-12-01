@@ -13,6 +13,7 @@ class EvaluarMisionesUseCase {
         obras: List<Obra>,
         progreso: ProgresoUsuario
     ): EvaluacionMisiones {
+        // solo cuentan las obras de este museo y cada una cuenta una vez
         val obrasMuseo = obras.filter { it.museoId == museo.id }.map { it.id }.toSet()
         val escaneadas = obrasMuseo.intersect(progreso.obrasEscaneadas.toSet())
         val visitado = museo.id in progreso.museosVisitados
@@ -39,9 +40,11 @@ class EvaluarMisionesUseCase {
                 is ObjetivoMision.ObrasConcretas -> {
                     total = objetivo.ids.size
                     actual = objetivo.ids.count { it in escaneadas }
+                    // si falta una obra en el catálogo, este objetivo no está disponible
                     disponible = objetivo.ids.all { it in obrasMuseo }
                 }
             }
+            // conservamos las misiones completadas aunque cambie el catálogo
             val completada = mision.id in progreso.misionesCompletadas ||
                 (visitado && disponible && actual == total)
             ProgresoMision(mision, if (completada) total else actual, total, completada, disponible)

@@ -53,6 +53,7 @@ fun DetalleCriaturaScreen(
                 )
             }
 
+            // si todavía no la tienes, solo enseñamos una pista
             if (descubierta) {
                 CriaturaCard(criatura = criatura)
 

@@ -31,6 +31,7 @@ fun ColeccionesScreen(
     onAction: (ColeccionesAction) -> Unit,
     onCriaturaClick: (String) -> Unit
 ) {
+    // mantenemos el filtro si se recrea la pantalla al girar el móvil
     var filtro by rememberSaveable {
         mutableIntStateOf(0)
     }

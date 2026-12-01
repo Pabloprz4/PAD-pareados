@@ -50,6 +50,7 @@ class EscanerViewModel(
     }
 
     private fun validar(contenido: String?) {
+        // solo aceptamos el resultado del lector mientras la lectura está activa
         if (!_state.value.leyendo || _state.value.validando) return
         _state.update {
             it.copy(leyendo = false, validando = true, contenido = contenido, resultado = null)
@@ -72,8 +73,10 @@ class EscanerViewModel(
                     it.copy(
                         resultado = resultado,
                         visitaPorAbrir = visita,
+                        // si la obra ya está guardada, mostramos un aviso en vez de abrir la ficha
                         obraPorAbrir = registro?.takeUnless { it.yaEscaneada },
                         obraRepetida = registro?.yaEscaneada == true,
+                        // si el qr falla, conservamos el último museo válido
                         museoActivo = when (resultado) {
                             is ResultadoValidacionQr.MuseoValido -> resultado.museo
                             is ResultadoValidacionQr.ObraValida -> resultado.museo

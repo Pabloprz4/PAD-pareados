@@ -118,6 +118,7 @@ class DefaultAppContainer(private val usuarioId: String? = null) : AppContainer 
 
     //Progresos
     override val progresoRepository: ProgresoRepository by lazy {
+        // si entras como invitado, la partida se queda en el dispositivo
         if (usuarioId == null) ProgresoRepositoryImpl()
         else ProgresoRepositorySupabase(supabase, usuarioId)
     }

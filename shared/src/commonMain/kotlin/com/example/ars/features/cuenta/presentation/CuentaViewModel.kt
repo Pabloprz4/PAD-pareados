@@ -58,6 +58,7 @@ class CuentaViewModel(private val repository: CuentaRepository) : ViewModel() {
     private fun enviar() {
         val estado = _state.value
         val correo = estado.correo.trim()
+        // revisamos el formulario antes de hacer la petición
         val error = when {
             !Regex("[^ @]+@[^ @]+\\.[^ @]+").matches(correo) -> Res.string.cuenta_correo_invalido
             estado.registro && estado.clave.length < 6 -> Res.string.cuenta_clave_corta
@@ -74,6 +75,7 @@ class CuentaViewModel(private val repository: CuentaRepository) : ViewModel() {
             try {
                 if (estado.registro) {
                     val confirmar = repository.registrar(correo, estado.clave)
+                    // si toca confirmar el correo, volvemos al formulario de entrar
                     if (confirmar) {
                         _state.update {
                             it.copy(registro = false, clave = "", mensaje = Res.string.cuenta_confirmar, esError = false)

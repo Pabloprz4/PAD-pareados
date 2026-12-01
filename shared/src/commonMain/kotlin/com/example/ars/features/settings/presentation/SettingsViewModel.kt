@@ -41,6 +41,7 @@ class SettingsViewModel : ViewModel() {
                 }
             }
             is SettingsAction.CambiarNotificaciones -> {
+                // por ahora solo cambia el interruptor, el aviso se programa aparte
                 _state.update { it.copy(notificacionesMisiones = action.activadas) }
             }
             is SettingsAction.CambiarIdioma -> {
@@ -72,6 +73,7 @@ class SettingsViewModel : ViewModel() {
     private fun guardarIdioma(nuevoIdioma: String) {
         _state.update { it.copy(idioma = nuevoIdioma) }
         viewModelScope.launch {
+            // si se cambia rápido, guardamos el último idioma seleccionado
             escrituraIdioma.withLock {
                 guardarTextoLocal(CLAVE_IDIOMA, _state.value.idioma)
             }

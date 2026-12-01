@@ -46,6 +46,7 @@ class MainActivity : ComponentActivity() {
                 toScreen = toScreen,
                 onDestinoAbierto = {
                     toScreen = null
+                    // quitamos la ruta del aviso para que no se vuelva a abrir
                     intent?.removeExtra(EXTRA_TO_SCREEN)
                 },
                 onLeerQr = { leido, cancelado, error ->
@@ -68,6 +69,7 @@ class MainActivity : ComponentActivity() {
                 onIdiomaCambiado = { idioma ->
                     val gestor = getSystemService(LocaleManager::class.java)
                     val idiomas = LocaleList.forLanguageTags(idioma)
+                    // solo avisamos a android si el idioma ha cambiado
                     if (gestor.applicationLocales != idiomas) {
                         gestor.applicationLocales = idiomas
                     }
@@ -90,6 +92,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
+        // si vuelves antes de que salga el aviso, lo cancelamos
         ProgramadorNotificaciones.cancelarRecordatorio(this)
     }
 

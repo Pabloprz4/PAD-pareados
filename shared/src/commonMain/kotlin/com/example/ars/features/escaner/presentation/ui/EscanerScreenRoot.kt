@@ -18,6 +18,7 @@ fun EscanerScreenRoot(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
+    // después de abrir cada ficha la quitamos de pendientes
     LaunchedEffect(state.visitaPorAbrir) {
         state.visitaPorAbrir?.let { visita ->
             onMuseoEscaneado(visita)

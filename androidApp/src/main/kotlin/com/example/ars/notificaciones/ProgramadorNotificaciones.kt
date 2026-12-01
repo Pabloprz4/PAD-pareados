@@ -35,6 +35,7 @@ object ProgramadorNotificaciones {
             .setInputData(datos)
             .build()
 
+        // si ya había un aviso pendiente, lo sustituimos por este
         WorkManager.getInstance(context.applicationContext).enqueueUniqueWork(RECORDATORIO, ExistingWorkPolicy.REPLACE, trabajo)
     }
 }

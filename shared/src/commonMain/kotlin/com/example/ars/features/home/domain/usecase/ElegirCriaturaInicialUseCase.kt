@@ -21,6 +21,7 @@ class ElegirCriaturaInicialUseCase(
                     "Ya has elegido tu criatura inicial."
                 }
 
+                // guardamos el starter también como criatura conseguida
                 progreso.copy(
                     criaturaInicialId = criaturaId,
                     criaturasDescubiertas = listOf(criaturaId) +

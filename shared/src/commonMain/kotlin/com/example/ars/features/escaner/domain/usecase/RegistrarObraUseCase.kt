@@ -18,6 +18,7 @@ class RegistrarObraUseCase(
     suspend operator fun invoke(obra: Obra, museo: Museo): Result<ResultadoRegistroObra> {
         return try {
             require(obra.museoId == museo.id) { "La obra no pertenece a este museo." }
+            // si la bienvenida está mal configurada, paramos antes de guardar
             val bienvenidaId = museo.criaturaBienvenidaId
             if (bienvenidaId != null) {
                 check(homeRepository.traerCriaturas().any { it.id == bienvenidaId }) {
@@ -42,6 +43,7 @@ class RegistrarObraUseCase(
                     // obra, misiones y recompensas se guardan juntas
                     val conObra = visita.copy(obrasEscaneadas = progreso.obrasEscaneadas + obra.id)
                     val nuevo = evaluarMisionesUseCase(museo, obras, conObra).progreso
+                    // aquí van los premios nuevos de las misiones, aparte de la bienvenida
                     recompensasIds = nuevo.criaturasDescubiertas.filterNot {
                         it in conObra.criaturasDescubiertas
                     }
