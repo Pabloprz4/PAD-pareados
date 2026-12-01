@@ -57,7 +57,7 @@ class SettingsViewModel : ViewModel() {
         viewModelScope.launch {
             _state.update { it.copy(cargando = true) }
             val temaGuardado = leerTextoLocal(CLAVE_TEMA_OSCURO) == "true"
-            val idiomaGuardado = leerTextoLocal(CLAVE_IDIOMA).takeIf { it == "en" } ?: "es"
+            val idiomaGuardado = leerTextoLocal(CLAVE_IDIOMA).takeIf { it == "en" || it == "uk" } ?: "es"
             val nombreGuardado = leerTextoLocal(CLAVE_NOMBRE_USUARIO) ?: ""
             _state.update {
                 it.copy(

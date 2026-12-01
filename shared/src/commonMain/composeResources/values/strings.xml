@@ -66,6 +66,7 @@
     <string name="ajustes_idioma_desc">Seleccionar idioma de la aplicación</string>
     <string name="ajustes_idioma_es">Español</string>
     <string name="ajustes_idioma_en">Inglés</string>
+    <string name="ajustes_idioma_uk">Ucraniano</string>
     <string name="ajustes_cuenta_titulo">Perfil de explorador</string>
     <string name="ajustes_nombre_usuario">Nombre de usuario</string>
     <string name="ajustes_nombre_usuario_desc">Se guarda en este dispositivo.</string>

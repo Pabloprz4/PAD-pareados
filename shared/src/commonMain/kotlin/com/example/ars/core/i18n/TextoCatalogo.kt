@@ -7,7 +7,7 @@ import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun textoCatalogo(clave: String, original: String): String {
-    if (LocalIdioma.current != "en") return original
+    if (LocalIdioma.current != "en" && LocalIdioma.current != "uk") return original
     val traduccion = Res.allStringResources[clave] ?: return original
     return stringResource(traduccion)
 }

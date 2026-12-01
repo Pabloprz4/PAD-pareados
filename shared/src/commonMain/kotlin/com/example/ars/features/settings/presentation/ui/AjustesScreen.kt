@@ -181,6 +181,11 @@ fun AjustesScreen(
                             onClick = { onAction(SettingsAction.CambiarIdioma("en")) },
                             label = { Text(stringResource(Res.string.ajustes_idioma_en)) }
                         )
+                        FilterChip(
+                            selected = LocalIdioma.current == "uk",
+                            onClick = { onAction(SettingsAction.CambiarIdioma("uk")) },
+                            label = { Text(stringResource(Res.string.ajustes_idioma_uk)) }
+                        )
                     }
                 }
             }
