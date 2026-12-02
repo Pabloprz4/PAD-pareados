@@ -1,0 +1,30 @@
+// La clave publicable es la misma que usa el cliente de Ars.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "ars-remezclas",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-02",
+  "workers_dev": true,
+  "ai": {
+    "binding": "AI"
+  },
+  "assets": {
+    "directory": "./build/referencias",
+    "binding": "REFERENCIAS",
+    "run_worker_first": true
+  },
+  "ratelimits": [
+    {
+      "name": "LIMITE_REMEZCLAS",
+      "namespace_id": "82005",
+      "simple": {
+        "limit": 3,
+        "period": 60
+      }
+    }
+  ],
+  "vars": {
+    "SUPABASE_URL": "https://heguyhuwkltpmjanjztr.supabase.co",
+    "SUPABASE_CLAVE_PUBLICA": "sb_publishable_Besm_axzXo5GVv7Ad89zYA_EFlWtO6x"
+  }
+}

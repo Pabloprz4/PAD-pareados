@@ -31,7 +31,22 @@ import com.example.ars.features.home.data.repository.ProgresoRepositorySupabase
 import com.example.ars.features.home.domain.usecase.ObtenerProgresoUseCase
 import com.example.ars.features.home.domain.usecase.ElegirCriaturaInicialUseCase
 
+import com.example.ars.features.remezclas.data.repository.GeneradorRemezclasCloudflare
+import com.example.ars.features.remezclas.data.repository.RemezclasRepositorySupabase
+import com.example.ars.features.remezclas.domain.usecase.DescargarRemezclaUseCase
+import com.example.ars.features.remezclas.domain.usecase.GenerarRemezclaUseCase
+import com.example.ars.features.remezclas.domain.usecase.GuardarRemezclaUseCase
+import com.example.ars.features.remezclas.domain.usecase.ListarRemezclasUseCase
+import io.ktor.client.HttpClient
+import io.ktor.client.plugins.HttpTimeout
+
 private val clienteSupabase by lazy { crearClienteSupabase() }
+private val httpRemezclas by lazy {
+    HttpClient {
+        followRedirects = false
+        install(HttpTimeout)
+    }
+}
 
 interface AppContainer {
     val cuentaRepository: CuentaRepository
@@ -51,6 +66,12 @@ interface AppContainer {
 
     //Progresos
     val progresoRepository: ProgresoRepository
+
+    // Remezclas
+    val generarRemezclaUseCase: GenerarRemezclaUseCase
+    val guardarRemezclaUseCase: GuardarRemezclaUseCase
+    val listarRemezclasUseCase: ListarRemezclasUseCase
+    val descargarRemezclaUseCase: DescargarRemezclaUseCase
 
     //Criaturas iniciales
     val obtenerProgresoUseCase: ObtenerProgresoUseCase
@@ -122,6 +143,15 @@ class DefaultAppContainer(private val usuarioId: String? = null) : AppContainer 
         if (usuarioId == null) ProgresoRepositoryImpl()
         else ProgresoRepositorySupabase(supabase, usuarioId)
     }
+
+    private val remezclasRepository by lazy { RemezclasRepositorySupabase(supabase) }
+
+    override val generarRemezclaUseCase by lazy {
+        GenerarRemezclaUseCase(GeneradorRemezclasCloudflare(supabase, httpRemezclas))
+    }
+    override val guardarRemezclaUseCase by lazy { GuardarRemezclaUseCase(remezclasRepository) }
+    override val listarRemezclasUseCase by lazy { ListarRemezclasUseCase(remezclasRepository) }
+    override val descargarRemezclaUseCase by lazy { DescargarRemezclaUseCase(remezclasRepository) }
 
     //Criaturas iniciales
     override val obtenerProgresoUseCase: ObtenerProgresoUseCase by lazy {

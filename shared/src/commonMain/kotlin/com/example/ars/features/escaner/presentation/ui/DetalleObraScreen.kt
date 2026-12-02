@@ -23,6 +23,11 @@ import androidx.compose.ui.unit.dp
 import ars.shared.generated.resources.*
 import com.example.ars.core.i18n.textoCatalogo
 import com.example.ars.features.escaner.domain.model.Obra
+import com.example.ars.features.remezclas.presentation.RemezclasAction
+import com.example.ars.features.remezclas.presentation.RemezclasState
+import com.example.ars.features.remezclas.presentation.ui.BotonRemezclas
+import com.example.ars.features.remezclas.presentation.ui.GaleriaRemezclas
+import com.example.ars.features.remezclas.presentation.ui.PanelRemezclas
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -32,16 +37,22 @@ fun DetalleObraScreen(
     museo: String,
     bienvenida: String?,
     recompensas: List<String>,
-    onCerrar: () -> Unit
+    onCerrar: () -> Unit,
+    estadoRemezclas: RemezclasState,
+    onAccionRemezclas: (RemezclasAction) -> Unit
 ) {
     val titulo = textoCatalogo("${obra.id}_titulo", obra.titulo)
     val colores = MaterialTheme.colorScheme
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(titulo, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+            BotonRemezclas(panelAbierto = estadoRemezclas.panelAbierto) {
+                onAccionRemezclas(RemezclasAction.AlternarPanel)
+            }
             TextButton(onClick = onCerrar) { Text(stringResource(Res.string.museo_cerrar)) }
         }
         HorizontalDivider()
@@ -50,6 +61,9 @@ fun DetalleObraScreen(
                 .verticalScroll(rememberScrollState()).padding(vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            if (estadoRemezclas.panelAbierto) {
+                PanelRemezclas(estado = estadoRemezclas, onAction = onAccionRemezclas)
+            }
             Image(
                 painter = painterResource(imagenObra(obra.id)),
                 contentDescription = titulo,
@@ -65,6 +79,9 @@ fun DetalleObraScreen(
             bienvenida?.let { Text(stringResource(Res.string.museo_bienvenida, it), color = colores.primary) }
             recompensas.forEach { nombre ->
                 Text(stringResource(Res.string.mision_premio_nuevo, nombre), color = colores.primary)
+            }
+            if (!estadoRemezclas.requiereSesion) {
+                GaleriaRemezclas(estado = estadoRemezclas, onAction = onAccionRemezclas)
             }
         }
     }

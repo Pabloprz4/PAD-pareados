@@ -14,14 +14,18 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ars.shared.generated.resources.*
 import com.example.ars.features.museos.presentation.MuseosAction
 import com.example.ars.features.museos.presentation.MuseosViewModel
+import com.example.ars.features.remezclas.presentation.RemezclasAction
+import com.example.ars.features.remezclas.presentation.RemezclasViewModel
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun DetalleObraScreenRoot(
     obraId: String,
     viewModel: MuseosViewModel,
+    remezclasViewModel: RemezclasViewModel,
     criaturaBienvenidaId: String?,
     recompensasIds: List<String>,
+    onIniciarSesion: () -> Unit,
     onCerrar: () -> Unit
 ) {
     val estado by viewModel.state.collectAsStateWithLifecycle()
@@ -43,12 +47,23 @@ fun DetalleObraScreenRoot(
             Text(stringResource(Res.string.obra_escanear))
             TextButton(onClick = onCerrar) { Text(stringResource(Res.string.museo_cerrar)) }
         }
-        else -> DetalleObraScreen(
-            obra = obra,
-            museo = museo.nombre,
-            bienvenida = estado.criaturas.firstOrNull { it.id == criaturaBienvenidaId }?.nombre,
-            recompensas = estado.criaturas.filter { it.id in recompensasIds }.map { it.nombre },
-            onCerrar = onCerrar
-        )
+        else -> {
+            val remezclas by remezclasViewModel.state.collectAsStateWithLifecycle()
+            LaunchedEffect(remezclasViewModel) {
+                remezclasViewModel.onAction(RemezclasAction.RecargarGuardadas)
+            }
+            DetalleObraScreen(
+                obra = obra,
+                museo = museo.nombre,
+                bienvenida = estado.criaturas.firstOrNull { it.id == criaturaBienvenidaId }?.nombre,
+                recompensas = estado.criaturas.filter { it.id in recompensasIds }.map { it.nombre },
+                onCerrar = onCerrar,
+                estadoRemezclas = remezclas,
+                onAccionRemezclas = { accion ->
+                    if (accion == RemezclasAction.IniciarSesion) onIniciarSesion()
+                    else remezclasViewModel.onAction(accion)
+                }
+            )
+        }
     }
 }

@@ -75,6 +75,7 @@ kotlin {
             implementation(libs.kotlinx.serialization.json)
             implementation(libs.supabase.postgrest)
             implementation(libs.supabase.auth)
+            implementation(libs.ktor.client.core)
         }
         jvmMain.dependencies {
             implementation(libs.ktor.client.okhttp)

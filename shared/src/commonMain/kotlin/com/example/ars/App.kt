@@ -58,6 +58,7 @@ import com.example.ars.features.museos.presentation.MuseosViewModel
 import com.example.ars.features.museos.presentation.ui.DetalleMuseoScreenRoot
 import com.example.ars.features.museos.presentation.ui.MuseosScreenRoot
 import com.example.ars.features.museos.presentation.ui.ObrasConseguidasScreenRoot
+import com.example.ars.features.remezclas.presentation.RemezclasViewModel
 import com.example.ars.features.settings.presentation.SettingsAction
 import com.example.ars.features.settings.presentation.SettingsViewModel
 
@@ -165,6 +166,10 @@ private fun NavegacionArs(
 ) {
     val estadoCuenta by cuentaViewModel.state.collectAsStateWithLifecycle()
     val navController = rememberNavController()
+    val abrirCuenta = {
+        cuentaViewModel.onAction(CuentaAction.LimpiarFormulario)
+        navController.navigate(Route.Cuenta) { launchSingleTop = true }
+    }
 
     CompositionLocalProvider(LocalIdioma provides idioma) {
         // Actualiza los textos al cambiar el idioma conservando la ruta.
@@ -527,6 +532,17 @@ private fun NavegacionArs(
                                 )
                             }
 
+                            val remezclasViewModel = viewModel(viewModelStoreOwner = entrada) {
+                                RemezclasViewModel(
+                                    obraId = ruta.obraId,
+                                    usuarioId = cuenta?.id,
+                                    generarRemezcla = appContainer.generarRemezclaUseCase,
+                                    guardarRemezcla = appContainer.guardarRemezclaUseCase,
+                                    listarRemezclas = appContainer.listarRemezclasUseCase,
+                                    descargarRemezcla = appContainer.descargarRemezclaUseCase
+                                )
+                            }
+
                             Surface(
                                 shape = RoundedCornerShape(24.dp),
                                 modifier = Modifier
@@ -536,9 +552,14 @@ private fun NavegacionArs(
                                 DetalleObraScreenRoot(
                                     obraId = ruta.obraId,
                                     viewModel = obraViewModel,
+                                    remezclasViewModel = remezclasViewModel,
                                     criaturaBienvenidaId =
                                         ruta.criaturaBienvenidaId,
                                     recompensasIds = ruta.recompensasIds,
+                                    onIniciarSesion = {
+                                        navController.popBackStack()
+                                        abrirCuenta()
+                                    },
                                     onCerrar = {
                                         navController.popBackStack()
                                     }
@@ -587,13 +608,7 @@ private fun NavegacionArs(
                                 mensajeCuenta = estadoCuenta.mensaje,
                                 onCuentaClick = {
                                     if (cuenta == null) {
-                                        cuentaViewModel.onAction(
-                                            CuentaAction.LimpiarFormulario
-                                        )
-
-                                        navController.navigate(Route.Cuenta) {
-                                            launchSingleTop = true
-                                        }
+                                        abrirCuenta()
                                     } else {
                                         cuentaViewModel.onAction(
                                             CuentaAction.Salir
