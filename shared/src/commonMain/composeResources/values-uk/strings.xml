@@ -11,7 +11,7 @@
     <string name="escaner_leer_qr">Зчитати QR</string>
     <string name="escaner_leyendo">Зчитування QR…</string>
     <string name="escaner_validando">Перевірка коду…</string>
-    <string name="escaner_error">"Не вдалося зчитати QR-код або зберегти прогрес. Спробуйте ще раз. Якщо сканер не відкривається вперше, перевірте з'єднання."</string>
+    <string name="escaner_error">Не вдалося зчитати QR-код або зберегти прогрес. Спробуйте ще раз. Якщо сканер не відкривається вперше, перевірте з'єднання.</string>
     <string name="escaner_contenido">Зчитаний вміст</string>
     <string name="escaner_museo_identificado">Музей розпізнано</string>
     <string name="escaner_obra_identificada">Експонат розпізнано</string>
@@ -68,7 +68,7 @@
     <string name="ajustes_idioma_en">Англійська</string>
     <string name="ajustes_idioma_uk">Українська</string>
     <string name="ajustes_cuenta_titulo">Профіль дослідника</string>
-    <string name="ajustes_nombre_usuario">"Ім'я користувача"</string>
+    <string name="ajustes_nombre_usuario">Ім'я користувача</string>
     <string name="ajustes_nombre_usuario_desc">Зберігається на цьому пристрої.</string>
     <string name="ajustes_nombre_placeholder">Введіть ваше ім'я</string>
     <string name="ajustes_acerca_titulo">Про ARS</string>
@@ -126,8 +126,8 @@
     <string name="criatura_seleccionada">Обрано</string>
     <string name="criatura_inicial">Початкова</string>
     <string name="desc_menina">Таємнича супутниця, народжена з мистецтва Веласкеса.</string>
-    <string name="desc_manzana">"Таємничий супутник, натхненний картиною \"Син людський\" Рене Магрітта."</string>
-    <string name="desc_caballo">"Кубістичний супутник, натхненний картиною \"Герніка\" Пабло Пікассо."</string>
+    <string name="desc_manzana">Таємничий супутник, натхненний картиною "Син людський" Рене Магрітта.</string>
+    <string name="desc_caballo">Кубістичний супутник, натхненний картиною "Герніка" Пабло Пікассо.</string>
     <string name="desc_desliza">Прогортайте, щоб ознайомитися з ними, та торкніться улюбленої.</string>
     <string name="bienvenida_guardando">Збереження…</string>
     <string name="bienvenida_elegir">Обрати %1$s</string>
@@ -149,7 +149,7 @@
     <string name="home_error_museos">Не вдалося завантажити музеї.</string>
     <string name="home_error_criaturas">Не вдалося завантажити істот.</string>
     <string name="home_error_progreso">Не вдалося завантажити ваш прогрес.</string>
-    <string name="home_sin_museos_en_curso">"Тут з'являться музеї, які ви відвідали і ще не завершили."</string>
+    <string name="home_sin_museos_en_curso">Тут з'являться музеї, які ви відвідали і ще не завершили.</string>
     <string name="museo_completado">Музей завершено</string>
     <string name="criatura_ver_ficha">Переглянути картку істоти</string>
     <string name="criatura_historia">Її історія</string>
