@@ -1,4 +1,4 @@
-package com.example.ars.core.ui.navigation
+package com.example.ars.features.navigation.presentation.ui
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,20 +17,21 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ars.shared.generated.resources.Res
-import ars.shared.generated.resources.nav_ajustes
-import ars.shared.generated.resources.nav_museos
-import ars.shared.generated.resources.nav_colecciones
-import ars.shared.generated.resources.nav_escanear
-import ars.shared.generated.resources.nav_inicio
-import ars.shared.generated.resources.nav_house
-import ars.shared.generated.resources.nav_images
-import ars.shared.generated.resources.nav_scan_line
-import ars.shared.generated.resources.nav_settings
-import ars.shared.generated.resources.nav_landmark
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import ars.shared.generated.resources.nav_ajustes
+import ars.shared.generated.resources.nav_colecciones
+import ars.shared.generated.resources.nav_escanear
+import ars.shared.generated.resources.nav_house
+import ars.shared.generated.resources.nav_images
+import ars.shared.generated.resources.nav_inicio
+import ars.shared.generated.resources.nav_landmark
+import ars.shared.generated.resources.nav_museos
+import ars.shared.generated.resources.nav_scan_line
+import ars.shared.generated.resources.nav_settings
+
 
 enum class ArsNavigationItem(
     val label: StringResource,
@@ -38,7 +39,7 @@ enum class ArsNavigationItem(
 ) {
     Inicio(Res.string.nav_inicio, Res.drawable.nav_house),
     Museos(Res.string.nav_museos, Res.drawable.nav_landmark),
-    Escanear(Res.string.nav_escanear, Res.drawable.nav_scan_line),
+        Escanear(Res.string.nav_escanear, Res.drawable.nav_scan_line),
     Colecciones(Res.string.nav_colecciones, Res.drawable.nav_images),
     Ajustes(Res.string.nav_ajustes, Res.drawable.nav_settings)
 }
@@ -47,7 +48,7 @@ enum class ArsNavigationItem(
 fun ArsNavigationBar(
     selectedItem: ArsNavigationItem,
     onItemSelected: (ArsNavigationItem) -> Unit,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier.Companion,
     mostrarEscaner: Boolean = true
 ) {
     val colors = MaterialTheme.colorScheme

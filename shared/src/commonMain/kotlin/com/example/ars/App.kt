@@ -34,8 +34,8 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.example.ars.core.i18n.LocalIdioma
 import com.example.ars.core.i18n.cambiarIdiomaLocale
-import com.example.ars.core.ui.navigation.ArsNavigationBar
-import com.example.ars.core.ui.navigation.ArsNavigationItem
+import com.example.ars.features.navigation.presentation.ui.ArsNavigationBar
+import com.example.ars.features.navigation.presentation.ui.ArsNavigationItem
 import com.example.ars.core.ui.theme.ArsTheme
 import com.example.ars.di.AppContainer
 import com.example.ars.di.DefaultAppContainer
