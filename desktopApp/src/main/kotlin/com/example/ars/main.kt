@@ -12,6 +12,6 @@ fun main() = application {
         title = "Ars",
         icon = painterResource(Res.drawable.ars_icon_image),
     ) {
-        App()
+        App(usarNavegacionLateral = true)
     }
 }

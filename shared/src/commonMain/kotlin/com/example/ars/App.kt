@@ -1,6 +1,7 @@
 package com.example.ars
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -36,6 +37,7 @@ import com.example.ars.core.i18n.LocalIdioma
 import com.example.ars.core.i18n.cambiarIdiomaLocale
 import com.example.ars.features.navigation.presentation.ui.ArsNavigationBar
 import com.example.ars.features.navigation.presentation.ui.ArsNavigationItem
+import com.example.ars.features.navigation.presentation.ui.ArsNavigationRail
 import com.example.ars.core.ui.theme.ArsTheme
 import com.example.ars.di.AppContainer
 import com.example.ars.di.DefaultAppContainer
@@ -73,7 +75,9 @@ fun App(
         onError: () -> Unit
     ) -> Unit)? = null,
     onModoOscuroCambiado: (Boolean) -> Unit = {},
-    onIdiomaCambiado: (String) -> Unit = {}
+    onIdiomaCambiado: (String) -> Unit = {},
+    usarNavegacionLateral: Boolean = false
+
 ) {
     val settingsViewModel: SettingsViewModel = viewModel {
         SettingsViewModel()
@@ -143,7 +147,8 @@ fun App(
                         },
                         toScreen = toScreen,
                         onDestinoAbierto = onDestinoAbierto,
-                        onLeerQr = onLeerQr
+                        onLeerQr = onLeerQr,
+                        usarNavegacionLateral = usarNavegacionLateral
                     )
                 }
             }
@@ -162,7 +167,8 @@ private fun NavegacionArs(
     onModoOscuroCambiado: (Boolean) -> Unit,
     toScreen: Route?,
     onDestinoAbierto: () -> Unit,
-    onLeerQr: (((String?) -> Unit, () -> Unit, () -> Unit) -> Unit)?
+    onLeerQr: (((String?) -> Unit, () -> Unit, () -> Unit) -> Unit)?,
+    usarNavegacionLateral: Boolean
 ) {
     val estadoCuenta by cuentaViewModel.state.collectAsStateWithLifecycle()
     val navController = rememberNavController()
@@ -255,50 +261,52 @@ private fun NavegacionArs(
                 }
             }
 
+            val seleccionarPestana: (ArsNavigationItem) -> Unit = { item ->
+                if (item != selectedItem) {
+                    val destino = when (item) {
+                        ArsNavigationItem.Inicio -> Route.Home
+                        ArsNavigationItem.Museos -> Route.Museos
+                        ArsNavigationItem.Escanear -> Route.Escaner
+                        ArsNavigationItem.Ajustes -> Route.Ajustes
+                        ArsNavigationItem.Colecciones -> Route.Colecciones
+                    }
+
+                    // Conservamos Inicio en la pila para poder volver.
+                    navController.navigate(destino) {
+                        popUpTo<Route.Home>()
+                        launchSingleTop = true
+                    }
+                }
+            }
+
             Scaffold(
                 bottomBar = {
-                    if (!mostrandoBienvenida) {
+                    if (!mostrandoBienvenida && !usarNavegacionLateral) {
                         ArsNavigationBar(
                             selectedItem = selectedItem,
                             mostrarEscaner = onLeerQr != null,
-                            onItemSelected = { item ->
-                                val destino = when (item) {
-                                    ArsNavigationItem.Inicio ->
-                                        Route.Home
-
-                                    ArsNavigationItem.Museos ->
-                                        Route.Museos
-
-                                    ArsNavigationItem.Escanear ->
-                                        Route.Escaner
-
-                                    ArsNavigationItem.Ajustes ->
-                                        Route.Ajustes
-
-                                    ArsNavigationItem.Colecciones ->
-                                        Route.Colecciones
-                                }
-
-                                // al cambiar de pestaña dejamos inicio debajo para poder volver
-                                if (item != selectedItem) {
-                                    navController.navigate(destino) {
-                                        popUpTo<Route.Home>()
-                                        launchSingleTop = true
-                                    }
-                                }
-                            }
+                            onItemSelected = seleccionarPestana
                         )
                     }
                 }
             ) { innerPadding ->
-                Box(
+                Row(
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(innerPadding)
                         .consumeWindowInsets(innerPadding)
                 ) {
+                    if (!mostrandoBienvenida && usarNavegacionLateral) {
+                        ArsNavigationRail(
+                            selectedItem = selectedItem,
+                            mostrarEscaner = onLeerQr != null,
+                            onItemSelected = seleccionarPestana
+                        )
+                    }
+
                     NavHost(
                         navController = navController,
+                        modifier = Modifier.weight(1f).fillMaxSize(),
                         startDestination = if (cuenta == null) {
                             Route.Cuenta
                         } else {
