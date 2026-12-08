@@ -139,6 +139,10 @@
     <string name="colecciones_todas">All</string>
     <string name="colecciones_descubiertas">Discovered</string>
     <string name="colecciones_pendientes">Undiscovered</string>
+    <string name="colecciones_favoritas">Favorites</string>
+    <string name="colecciones_sin_favoritas">No favorites yet. Tap the star on a creature to add it.</string>
+    <string name="criatura_marcar_favorita">Add to favorites</string>
+    <string name="criatura_quitar_favorita">Remove from favorites</string>
     <string name="colecciones_completa">You’ve discovered every creature!</string>
     <string name="colecciones_vacia">Explore museums to discover your first creature.</string>
     <string name="colecciones_misterio">A mystery awaits</string>

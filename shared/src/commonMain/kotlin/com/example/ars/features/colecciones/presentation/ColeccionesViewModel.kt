@@ -2,6 +2,8 @@ package com.example.ars.features.colecciones.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.ars.features.colecciones.domain.usecase.AlternarFavoritaUseCase
+import com.example.ars.features.colecciones.domain.usecase.ObtenerFavoritasUseCase
 import com.example.ars.features.home.domain.usecase.ObtenerCriaturasUseCase
 import com.example.ars.features.home.domain.usecase.ObtenerProgresoUseCase
 import kotlinx.coroutines.CancellationException
@@ -15,7 +17,9 @@ import kotlinx.coroutines.launch
 
 class ColeccionesViewModel(
     private val obtenerCriaturasUseCase: ObtenerCriaturasUseCase,
-    private val obtenerProgresoUseCase: ObtenerProgresoUseCase
+    private val obtenerProgresoUseCase: ObtenerProgresoUseCase,
+    private val obtenerFavoritasUseCase: ObtenerFavoritasUseCase,
+    private val alternarFavoritaUseCase: AlternarFavoritaUseCase
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(ColeccionesUiState())
@@ -27,6 +31,7 @@ class ColeccionesViewModel(
         when (action) {
             ColeccionesAction.CargarContenido -> cargarContenido()
             ColeccionesAction.Reintentar -> cargarContenido()
+            is ColeccionesAction.AlternarFavorita -> alternarFavorita(action.criaturaId)
         }
     }
 
@@ -51,13 +56,20 @@ class ColeccionesViewModel(
                         obtenerProgresoUseCase()
                     }
 
+                    val cargaFavoritas = async {
+                        obtenerFavoritasUseCase()
+                    }
+
                     val criaturas = cargaCriaturas.await().getOrThrow()
                     val progreso = cargaProgreso.await().getOrThrow()
+                    // si fallan las favoritas la colección se sigue viendo, sin estrellas marcadas
+                    val favoritas = cargaFavoritas.await().getOrDefault(emptyList())
 
                     _state.update {
                         it.copy(
                             criaturas = criaturas,
-                            progreso = progreso
+                            progreso = progreso,
+                            favoritas = favoritas
                         )
                     }
                 }
@@ -72,6 +84,19 @@ class ColeccionesViewModel(
             } finally {
                 _state.update {
                     it.copy(cargando = false)
+                }
+            }
+        }
+    }
+
+    private fun alternarFavorita(criaturaId: String) {
+        // la estrella solo aparece en criaturas descubiertas, pero lo comprobamos también aquí
+        if (criaturaId !in _state.value.progreso.criaturasDescubiertas) return
+
+        viewModelScope.launch {
+            alternarFavoritaUseCase(criaturaId).onSuccess { favoritas ->
+                _state.update {
+                    it.copy(favoritas = favoritas)
                 }
             }
         }

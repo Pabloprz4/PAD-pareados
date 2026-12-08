@@ -3,6 +3,10 @@ package com.example.ars.di
 
 import com.example.ars.core.network.CatalogoRemoto
 import com.example.ars.core.network.crearClienteSupabase
+import com.example.ars.features.colecciones.data.repository.FavoritosRepositoryLocal
+import com.example.ars.features.colecciones.domain.repository.FavoritosRepository
+import com.example.ars.features.colecciones.domain.usecase.AlternarFavoritaUseCase
+import com.example.ars.features.colecciones.domain.usecase.ObtenerFavoritasUseCase
 import com.example.ars.features.cuenta.data.CuentaRepositorySupabase
 import com.example.ars.features.cuenta.domain.CuentaRepository
 import com.example.ars.features.escaner.data.repository.CatalogoRepositoryImpl
@@ -73,6 +77,10 @@ interface AppContainer {
     val listarRemezclasUseCase: ListarRemezclasUseCase
     val descargarRemezclaUseCase: DescargarRemezclaUseCase
 
+    // Favoritas
+    val obtenerFavoritasUseCase: ObtenerFavoritasUseCase
+    val alternarFavoritaUseCase: AlternarFavoritaUseCase
+
     //Criaturas iniciales
     val obtenerProgresoUseCase: ObtenerProgresoUseCase
     val elegirCriaturaInicialUseCase: ElegirCriaturaInicialUseCase
@@ -142,6 +150,19 @@ class DefaultAppContainer(private val usuarioId: String? = null) : AppContainer 
         // si entras como invitado, la partida se queda en el dispositivo
         if (usuarioId == null) ProgresoRepositoryImpl()
         else ProgresoRepositorySupabase(supabase, usuarioId)
+    }
+
+    // Favoritas: se guardan en el dispositivo, una lista por cuenta
+    private val favoritosRepository: FavoritosRepository by lazy {
+        FavoritosRepositoryLocal(usuarioId)
+    }
+
+    override val obtenerFavoritasUseCase: ObtenerFavoritasUseCase by lazy {
+        ObtenerFavoritasUseCase(favoritosRepository)
+    }
+
+    override val alternarFavoritaUseCase: AlternarFavoritaUseCase by lazy {
+        AlternarFavoritaUseCase(favoritosRepository)
     }
 
     private val remezclasRepository by lazy { RemezclasRepositorySupabase(supabase) }

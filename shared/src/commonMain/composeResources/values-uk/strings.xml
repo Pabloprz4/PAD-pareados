@@ -139,6 +139,10 @@
     <string name="colecciones_todas">Усі</string>
     <string name="colecciones_descubiertas">Відкриті</string>
     <string name="colecciones_pendientes">Невідомі</string>
+    <string name="colecciones_favoritas">Улюблені</string>
+    <string name="colecciones_sin_favoritas">Поки що немає улюблених. Торкніться зірочки істоти, щоб додати її.</string>
+    <string name="criatura_marcar_favorita">Додати до улюблених</string>
+    <string name="criatura_quitar_favorita">Видалити з улюблених</string>
     <string name="colecciones_completa">Ви відкрили всіх істот!</string>
     <string name="colecciones_vacia">Досліджуйте музеї, щоб відкрити свою першу істоту.</string>
     <string name="colecciones_misterio">На вас чекає таємниця</string>

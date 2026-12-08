@@ -463,7 +463,11 @@ private fun NavegacionArs(
                                     obtenerCriaturasUseCase =
                                         appContainer.obtenerCriaturasUseCase,
                                     obtenerProgresoUseCase =
-                                        appContainer.obtenerProgresoUseCase
+                                        appContainer.obtenerProgresoUseCase,
+                                    obtenerFavoritasUseCase =
+                                        appContainer.obtenerFavoritasUseCase,
+                                    alternarFavoritaUseCase =
+                                        appContainer.alternarFavoritaUseCase
                                 )
                             }
 
@@ -585,7 +589,11 @@ private fun NavegacionArs(
                                     obtenerCriaturasUseCase =
                                         appContainer.obtenerCriaturasUseCase,
                                     obtenerProgresoUseCase =
-                                        appContainer.obtenerProgresoUseCase
+                                        appContainer.obtenerProgresoUseCase,
+                                    obtenerFavoritasUseCase =
+                                        appContainer.obtenerFavoritasUseCase,
+                                    alternarFavoritaUseCase =
+                                        appContainer.alternarFavoritaUseCase
                                 )
                             }
 
@@ -669,4 +677,4 @@ private fun NavegacionArs(
             }
         }
     }
-}
+}

@@ -15,10 +15,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import ars.shared.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
 import com.example.ars.features.colecciones.presentation.ColeccionesAction
@@ -38,6 +42,7 @@ fun ColeccionesScreen(
 
     val colores = MaterialTheme.colorScheme
     val descubiertasIds = state.progreso.criaturasDescubiertas.toSet()
+    val favoritasIds = state.favoritas.toSet()
 
     val criaturasVisibles = when (filtro) {
         1 -> state.criaturasDescubiertas
@@ -45,6 +50,8 @@ fun ColeccionesScreen(
         2 -> state.criaturas.filter {
             it.id !in descubiertasIds
         }
+
+        3 -> state.criaturasFavoritas
 
         else -> state.criaturas.sortedByDescending {
             it.id in descubiertasIds
@@ -157,7 +164,7 @@ fun ColeccionesScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    listOf(Res.string.colecciones_todas, Res.string.colecciones_descubiertas, Res.string.colecciones_pendientes)
+                    listOf(Res.string.colecciones_todas, Res.string.colecciones_descubiertas, Res.string.colecciones_pendientes, Res.string.colecciones_favoritas)
                         .forEachIndexed { indice, titulo ->
                             FilterChip(
                                 selected = filtro == indice,
@@ -214,6 +221,17 @@ fun ColeccionesScreen(
                                     CriaturaCard(
                                         criatura = criatura
                                     )
+
+                                    // estrella en la esquina inferior derecha de la tarjeta
+                                    BotonFavorita(
+                                        esFavorita = criatura.id in favoritasIds,
+                                        onClick = {
+                                            onAction(ColeccionesAction.AlternarFavorita(criatura.id))
+                                        },
+                                        modifier = Modifier
+                                            .align(Alignment.BottomEnd)
+                                            .padding(4.dp)
+                                    )
                                 } else {
                                     CriaturaPendienteCard(
                                         museo = criatura.museo
@@ -232,6 +250,8 @@ fun ColeccionesScreen(
                             Text(
                                 text = if (filtro == 2) {
                                     stringResource(Res.string.colecciones_completa)
+                                } else if (filtro == 3) {
+                                    stringResource(Res.string.colecciones_sin_favoritas)
                                 } else {
                                     stringResource(Res.string.colecciones_vacia)
                                 },
@@ -246,6 +266,36 @@ fun ColeccionesScreen(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun BotonFavorita(
+    esFavorita: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val descripcion = if (esFavorita) {
+        stringResource(Res.string.criatura_quitar_favorita)
+    } else {
+        stringResource(Res.string.criatura_marcar_favorita)
+    }
+
+    IconButton(
+        onClick = onClick,
+        modifier = modifier.semantics {
+            contentDescription = descripcion
+        }
+    ) {
+        Text(
+            text = if (esFavorita) "★" else "☆",
+            fontSize = 26.sp,
+            color = if (esFavorita) {
+                Color(0xFFFFB300) // dorado
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            }
+        )
     }
 }
 
@@ -335,4 +385,4 @@ private fun CriaturaPendienteCard(
             )
         }
     }
-}
+}
