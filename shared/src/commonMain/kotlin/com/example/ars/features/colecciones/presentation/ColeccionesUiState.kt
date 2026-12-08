@@ -31,4 +31,4 @@ data class ColeccionesUiState(
 
     val totalDescubiertas: Int
         get() = criaturasDescubiertas.size
-}
+}
