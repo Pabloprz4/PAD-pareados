@@ -2,6 +2,7 @@ package com.example.ars.features.home.presentation.ui
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -26,16 +27,51 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import ars.shared.generated.resources.*
 import com.example.ars.features.home.presentation.PrimeraCriaturaAction
 import com.example.ars.features.home.presentation.PrimeraCriaturaUiState
 import org.jetbrains.compose.resources.stringResource
-import ars.shared.generated.resources.*
 
 @Composable
 fun PrimeraCriaturaScreen(
     state: PrimeraCriaturaUiState,
     onAction: (PrimeraCriaturaAction) -> Unit
 ) {
+    if (state.cargando || state.eleccionCompletada) {
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
+        ) {
+            CircularProgressIndicator()
+        }
+        return
+    }
+
+    val errorCarga = state.error
+    if (errorCarga != null && state.opciones.isEmpty()) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .safeDrawingPadding(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Text(
+                text = stringResource(errorCarga),
+                color = MaterialTheme.colorScheme.error,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(horizontal = 20.dp)
+            )
+
+            TextButton(
+                onClick = { onAction(PrimeraCriaturaAction.Reintentar) }
+            ) {
+                Text(stringResource(Res.string.museo_reintentar))
+            }
+        }
+        return
+    }
+
     val criaturaSeleccionada = state.opciones.firstOrNull {
         it.id == state.criaturaSeleccionadaId
     }
@@ -73,61 +109,58 @@ fun PrimeraCriaturaScreen(
             modifier = Modifier.padding(horizontal = 20.dp)
         )
 
-        if (state.cargando) {
-            CircularProgressIndicator()
-        }
+        LazyRow(
+            modifier = Modifier
+                .fillMaxWidth()
+                .selectableGroup(),
+            contentPadding = PaddingValues(horizontal = 20.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            items(
+                items = state.opciones,
+                key = { it.id }
+            ) { criatura ->
+                val seleccionada = criatura.id == state.criaturaSeleccionadaId
 
-        if (!state.cargando && !state.eleccionCompletada) {
-            LazyRow(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .selectableGroup(),
-                contentPadding = PaddingValues(horizontal = 20.dp),
-                horizontalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-                items(
-                    items = state.opciones,
-                    key = { it.id }
-                ) { criatura ->
-                    val seleccionada =
-                        criatura.id == state.criaturaSeleccionadaId
-
-                    CriaturaCard(
-                        criatura = criatura,
-                        modifier = Modifier.selectable(
-                            selected = seleccionada,
-                            enabled = !state.guardando,
-                            role = Role.RadioButton,
-                            onClick = {
-                                onAction(
-                                    PrimeraCriaturaAction.SeleccionarCriatura(
-                                        criaturaId = criatura.id
-                                    )
+                CriaturaCard(
+                    criatura = criatura,
+                    modifier = Modifier.selectable(
+                        selected = seleccionada,
+                        enabled = !state.guardando,
+                        role = Role.RadioButton,
+                        onClick = {
+                            onAction(
+                                PrimeraCriaturaAction.SeleccionarCriatura(
+                                    criaturaId = criatura.id
                                 )
-                            }
-                        ),
-                        borde = if (seleccionada) {
-                            BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
-                        } else {
-                            null
-                        },
-                        etiqueta = if (seleccionada) stringResource(Res.string.criatura_seleccionada) else stringResource(Res.string.criatura_inicial)
-                    )
-                }
+                            )
+                        }
+                    ),
+                    borde = if (seleccionada) {
+                        BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
+                    } else {
+                        null
+                    },
+                    etiqueta = if (seleccionada) {
+                        stringResource(Res.string.criatura_seleccionada)
+                    } else {
+                        stringResource(Res.string.criatura_inicial)
+                    }
+                )
             }
-
-            Text(
-                text = when (criaturaSeleccionada?.id) {
-                    "criatura_001" -> stringResource(Res.string.desc_menina)
-                    "criatura_012" -> stringResource(Res.string.desc_manzana)
-                    "criatura_002" -> stringResource(Res.string.desc_caballo)
-                    else -> stringResource(Res.string.desc_desliza)
-                },
-                textAlign = TextAlign.Center,
-                style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.padding(horizontal = 20.dp)
-            )
         }
+
+        Text(
+            text = when (criaturaSeleccionada?.id) {
+                "criatura_001" -> stringResource(Res.string.desc_menina)
+                "criatura_012" -> stringResource(Res.string.desc_manzana)
+                "criatura_002" -> stringResource(Res.string.desc_caballo)
+                else -> stringResource(Res.string.desc_desliza)
+            },
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.padding(horizontal = 20.dp)
+        )
 
         state.error?.let { mensaje ->
             Text(
@@ -138,36 +171,29 @@ fun PrimeraCriaturaScreen(
             )
 
             TextButton(
-                enabled = !state.cargando && !state.guardando,
-                onClick = {
-                    onAction(PrimeraCriaturaAction.Reintentar)
-                }
+                enabled = !state.guardando,
+                onClick = { onAction(PrimeraCriaturaAction.Reintentar) }
             ) {
                 Text(stringResource(Res.string.museo_reintentar))
             }
         }
 
-        if (!state.eleccionCompletada) {
-            Button(
-                enabled = criaturaSeleccionada != null &&
-                        !state.cargando &&
-                        !state.guardando &&
-                        state.error == null,
-                onClick = {
-                    onAction(PrimeraCriaturaAction.ConfirmarEleccion)
-                },
-                modifier = Modifier.padding(horizontal = 20.dp)
-            ) {
-                Text(
-                    text = if (state.guardando) {
-                        stringResource(Res.string.bienvenida_guardando)
-                    } else {
-                        criaturaSeleccionada?.let {
-                            stringResource(Res.string.bienvenida_elegir, it.nombre)
-                        } ?: stringResource(Res.string.bienvenida_selecciona)
-                    }
-                )
-            }
+        Button(
+            enabled = criaturaSeleccionada != null &&
+                    !state.guardando &&
+                    state.error == null,
+            onClick = { onAction(PrimeraCriaturaAction.ConfirmarEleccion) },
+            modifier = Modifier.padding(horizontal = 20.dp)
+        ) {
+            Text(
+                text = if (state.guardando) {
+                    stringResource(Res.string.bienvenida_guardando)
+                } else {
+                    criaturaSeleccionada?.let {
+                        stringResource(Res.string.bienvenida_elegir, it.nombre)
+                    } ?: stringResource(Res.string.bienvenida_selecciona)
+                }
+            )
         }
     }
 }
