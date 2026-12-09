@@ -11,4 +11,6 @@ sealed interface PrimeraCriaturaAction {
     data object ConfirmarEleccion : PrimeraCriaturaAction
 
     data object Reintentar : PrimeraCriaturaAction
+
+    data object LimpiarCriaturaDesbloqueada : PrimeraCriaturaAction
 }

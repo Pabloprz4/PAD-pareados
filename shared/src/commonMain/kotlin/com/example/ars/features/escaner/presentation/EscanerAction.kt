@@ -8,4 +8,7 @@ sealed interface EscanerAction {
     data object MuseoAbierto : EscanerAction
     data object ObraAbierta : EscanerAction
     data object AvisoCerrado : EscanerAction
+
+    // CÓDIGO DE PRUEBA DE POP-UPS
+//    data class SimularQr(val contenido: String) : EscanerAction
 }

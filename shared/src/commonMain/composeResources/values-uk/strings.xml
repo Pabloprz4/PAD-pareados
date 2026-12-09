@@ -193,4 +193,6 @@
     <string name="remezclas_error_cargar">Не вдалося завантажити ремікси.</string>
     <string name="remezcla_abrir_guardada">Відкрити ремікс: %1$s</string>
     <string name="remezcla_cerrar_guardada">Закрити ремікс</string>
+    <string name="criatura_desbloqueada_titulo">Істоту розблоковано!</string>
+    <string name="criatura_desbloqueada_mensaje">Ви розблокували %1$s!</string>
 </resources>

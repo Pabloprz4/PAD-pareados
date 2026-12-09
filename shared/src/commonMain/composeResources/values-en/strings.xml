@@ -193,4 +193,6 @@
     <string name="remezclas_error_cargar">Could not load the remixes.</string>
     <string name="remezcla_abrir_guardada">Open remix: %1$s</string>
     <string name="remezcla_cerrar_guardada">Close remix</string>
+    <string name="criatura_desbloqueada_titulo">Creature unlocked!</string>
+    <string name="criatura_desbloqueada_mensaje">You have unlocked %1$s!</string>
 </resources>

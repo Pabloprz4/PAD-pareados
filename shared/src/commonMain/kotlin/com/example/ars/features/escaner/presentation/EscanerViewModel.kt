@@ -46,6 +46,11 @@ class EscanerViewModel(
                     it.copy(leyendo = false, contenido = null, resultado = null, error = true)
                 }
             }
+            // CÓDIGO DE PRUEBA DE POP-UPS
+//            is EscanerAction.SimularQr -> {
+//                _state.update { it.copy(leyendo = true, error = false, obraRepetida = false) }
+//                validar(action.contenido)
+//            }
         }
     }
 

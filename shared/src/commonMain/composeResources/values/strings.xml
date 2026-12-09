@@ -193,4 +193,6 @@
     <string name="remezclas_error_cargar">No se han podido cargar las remezclas.</string>
     <string name="remezcla_abrir_guardada">Abrir remezcla: %1$s</string>
     <string name="remezcla_cerrar_guardada">Cerrar remezcla</string>
+    <string name="criatura_desbloqueada_titulo">¡Criatura desbloqueada!</string>
+    <string name="criatura_desbloqueada_mensaje">¡Has desbloqueado a %1$s!</string>
 </resources>

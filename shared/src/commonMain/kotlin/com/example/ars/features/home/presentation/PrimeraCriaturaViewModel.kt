@@ -53,6 +53,10 @@ class PrimeraCriaturaViewModel(
                     }
                 }
             }
+
+            PrimeraCriaturaAction.LimpiarCriaturaDesbloqueada -> {
+                limpiarCriaturaDesbloqueada()
+            }
         }
     }
 
@@ -142,7 +146,7 @@ class PrimeraCriaturaViewModel(
 
         val criaturaId = estado.criaturaSeleccionadaId ?: return
 
-        if (estado.opciones.none { it.id == criaturaId }) return
+        val criaturaRecienDesbloqueada = estado.opciones.firstOrNull { it.id == criaturaId } ?: return
 
         _state.update {
             it.copy(
@@ -158,7 +162,9 @@ class PrimeraCriaturaViewModel(
                 falloAlGuardar = false
 
                 _state.update {
-                    it.copy(eleccionCompletada = true)
+                    it.copy(
+                        criaturaRecienDesbloqueada = criaturaRecienDesbloqueada
+                    )
                 }
             } catch (cancelacion: CancellationException) {
                 throw cancelacion
@@ -175,6 +181,15 @@ class PrimeraCriaturaViewModel(
                     it.copy(guardando = false)
                 }
             }
+        }
+    }
+
+    private fun limpiarCriaturaDesbloqueada() {
+        _state.update {
+            it.copy(
+                criaturaRecienDesbloqueada = null,
+                eleccionCompletada = true
+            )
         }
     }
 }

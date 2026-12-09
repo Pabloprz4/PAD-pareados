@@ -18,6 +18,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -126,6 +127,23 @@ fun EscanerScreen(state: EscanerUiState, onAction: (EscanerAction) -> Unit) {
                         }
                         Text(stringResource(etiqueta))
                     }
+
+                    // CÓDIGO DE PRUEBA DE POP-UPS
+//                    OutlinedButton(
+//                        onClick = { onAction(EscanerAction.SimularQr("ars:v1:museo:museo_prado")) },
+//                        enabled = !ocupado,
+//                        modifier = Modifier.fillMaxWidth()
+//                    ) {
+//                        Text("Prueba emulador: Simular QR Museo (Prado)")
+//                    }
+//                    OutlinedButton(
+//                        onClick = { onAction(EscanerAction.SimularQr("ars:v1:obra:obra_001")) },
+//                        enabled = !ocupado,
+//                        modifier = Modifier.fillMaxWidth()
+//                    ) {
+//                        Text("Prueba emulador: Simular QR Obra (Las Meninas)")
+//                    }
+                    // FIN CÓDIGO DE PRUEBA POP-UPS
                 }
             }
             state.museoActivo?.let { museo ->
