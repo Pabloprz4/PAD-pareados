@@ -14,7 +14,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -37,46 +36,6 @@ fun PrimeraCriaturaScreen(
     state: PrimeraCriaturaUiState,
     onAction: (PrimeraCriaturaAction) -> Unit
 ) {
-    state.criaturaRecienDesbloqueada?.let { criatura ->
-        AlertDialog(
-            onDismissRequest = {
-                onAction(PrimeraCriaturaAction.LimpiarCriaturaDesbloqueada)
-            },
-            title = {
-                Text(
-                    text = stringResource(Res.string.criatura_desbloqueada_titulo),
-                    style = MaterialTheme.typography.titleLarge
-                )
-            },
-            text = {
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    CriaturaCard(criatura = criatura)
-                    Text(
-                        text = stringResource(
-                            Res.string.criatura_desbloqueada_mensaje,
-                            criatura.nombre
-                        ),
-                        style = MaterialTheme.typography.bodyMedium,
-                        textAlign = TextAlign.Center
-                    )
-                }
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        onAction(PrimeraCriaturaAction.LimpiarCriaturaDesbloqueada)
-                    }
-                ) {
-                    Text(stringResource(Res.string.museo_cerrar))
-                }
-            }
-        )
-    }
-
     val criaturaSeleccionada = state.opciones.firstOrNull {
         it.id == state.criaturaSeleccionadaId
     }
