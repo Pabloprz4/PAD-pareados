@@ -4,6 +4,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -20,6 +21,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import ars.shared.generated.resources.*
 import com.example.ars.features.museos.domain.model.Museo
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -28,6 +30,7 @@ fun MuseosScreen(
     museos: List<Museo>,
     museosVisitados: List<String>,
     onVerObras: () -> Unit,
+    listaVertical: Boolean = false,
     onMuseoClick: (Museo) -> Unit = {}
 ) {
     val nacionales = museos.filter { it.pais == "España" }
@@ -54,13 +57,15 @@ fun MuseosScreen(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Image(
-                    painter = painterResource(Res.drawable.ars_icon_image),
-                    contentDescription = stringResource(
-                        Res.string.museos_logo_desc
-                    ),
-                    modifier = Modifier.size(90.dp)
-                )
+                if (!listaVertical) {
+                    Image(
+                        painter = painterResource(Res.drawable.ars_icon_image),
+                        contentDescription = stringResource(
+                            Res.string.museos_logo_desc
+                        ),
+                        modifier = Modifier.size(90.dp)
+                    )
+                }
 
                 Text(
                     text = stringResource(Res.string.museos_titulo),
@@ -132,57 +137,40 @@ fun MuseosScreen(
             }
         }
 
-        item {
-            Text(
-                text = stringResource(Res.string.museos_nacionales),
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold
-            )
-        }
+        seccionMuseos(Res.string.museos_nacionales, nacionales, museosVisitados, listaVertical, onMuseoClick)
+        seccionMuseos(Res.string.museos_internacionales, internacionales, museosVisitados, listaVertical, onMuseoClick)
+    }
+}
 
-        item {
-            LazyRow(
-                horizontalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-                items(
-                    items = nacionales,
-                    key = { it.id }
-                ) { museo ->
-                    MuseoCatalogoCard(
-                        museo = museo,
-                        desbloqueado = museo.id in museosVisitados,
-                        onClick = {
-                            onMuseoClick(museo)
-                        }
-                    )
-                }
-            }
-        }
+private fun LazyListScope.seccionMuseos(
+    titulo: StringResource,
+    museos: List<Museo>,
+    museosVisitados: List<String>,
+    listaVertical: Boolean,
+    onMuseoClick: (Museo) -> Unit
+) {
+    item {
+        Text(
+            text = stringResource(titulo),
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold
+        )
+    }
 
+    val tarjeta: @Composable (Museo) -> Unit = { museo ->
+        MuseoCatalogoCard(
+            museo = museo,
+            desbloqueado = museo.id in museosVisitados,
+            modifier = if (listaVertical) Modifier.fillMaxWidth() else Modifier,
+            onClick = { onMuseoClick(museo) }
+        )
+    }
+    if (listaVertical) {
+        items(museos, key = { it.id }) { tarjeta(it) }
+    } else {
         item {
-            Text(
-                text = stringResource(Res.string.museos_internacionales),
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold
-            )
-        }
-
-        item {
-            LazyRow(
-                horizontalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-                items(
-                    items = internacionales,
-                    key = { it.id }
-                ) { museo ->
-                    MuseoCatalogoCard(
-                        museo = museo,
-                        desbloqueado = museo.id in museosVisitados,
-                        onClick = {
-                            onMuseoClick(museo)
-                        }
-                    )
-                }
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                items(museos, key = { it.id }) { tarjeta(it) }
             }
         }
     }

@@ -24,6 +24,7 @@
     <string name="escaner_obra_desconocida">The artwork is not in the catalog.</string>
     <string name="nav_museos">Museums</string>
     <string name="museo_bloqueado">Locked museum</string>
+    <string name="museo_elegir_detalle">Select a museum you have visited to see its details.</string>
     <string name="museo_escanear">"Scan the museum's QR code to unlock it."</string>
     <string name="museo_informacion">Museum</string>
     <string name="museo_obras">Artworks</string>

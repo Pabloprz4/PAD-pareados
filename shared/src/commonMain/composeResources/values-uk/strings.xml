@@ -24,6 +24,7 @@
     <string name="escaner_obra_desconocida">Експонат відсутній у каталозі.</string>
     <string name="nav_museos">Музеї</string>
     <string name="museo_bloqueado">Музей заблоковано</string>
+    <string name="museo_elegir_detalle">Виберіть відвіданий музей, щоб переглянути його картку.</string>
     <string name="museo_escanear">Зіскануйте QR-код музею, щоб розблокувати його.</string>
     <string name="museo_informacion">Музей</string>
     <string name="museo_obras">Експонати</string>

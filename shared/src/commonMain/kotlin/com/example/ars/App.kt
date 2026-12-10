@@ -418,10 +418,16 @@ private fun NavegacionArs(
 
                             MuseosScreenRoot(
                                 viewModel = museosViewModel,
+                                permitirDosPaneles = navegacionLateralEfectiva,
                                 onVerObras = {
                                     navController.navigate(
                                         Route.ObrasConseguidas
                                     ) {
+                                        launchSingleTop = true
+                                    }
+                                },
+                                onObraClick = { obraId ->
+                                    navController.navigate(Route.DetalleObra(obraId)) {
                                         launchSingleTop = true
                                     }
                                 },

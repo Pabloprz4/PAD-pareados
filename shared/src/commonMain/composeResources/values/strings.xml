@@ -24,6 +24,7 @@
     <string name="escaner_obra_desconocida">La obra no está en el catálogo.</string>
     <string name="nav_museos">Museos</string>
     <string name="museo_bloqueado">Museo bloqueado</string>
+    <string name="museo_elegir_detalle">Selecciona un museo visitado para ver su ficha.</string>
     <string name="museo_escanear">Escanea el QR del museo para desbloquearlo.</string>
     <string name="museo_informacion">Museo</string>
     <string name="museo_obras">Obras</string>
