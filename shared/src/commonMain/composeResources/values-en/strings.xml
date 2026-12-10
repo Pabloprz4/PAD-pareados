@@ -58,8 +58,8 @@
     <string name="mision_sin_pendientes">You have no pending quests in visited museums.</string>
     <string name="ajustes_titulo">Settings</string>
     <string name="ajustes_preferencias">App preferences</string>
-    <string name="ajustes_notificaciones">Quest notifications</string>
-    <string name="ajustes_notificaciones_desc">Notify when near a museum or creature</string>
+    <string name="ajustes_recordatorio_diario">Daily reminder</string>
+    <string name="ajustes_recordatorio_diario_desc">Get a notification to return to Ars and keep exploring.</string>
     <string name="ajustes_tema_oscuro">Dark theme</string>
     <string name="ajustes_tema_oscuro_desc">Adjust visual appearance</string>
     <string name="ajustes_idioma">Language</string>
@@ -193,6 +193,4 @@
     <string name="remezclas_error_cargar">Could not load the remixes.</string>
     <string name="remezcla_abrir_guardada">Open remix: %1$s</string>
     <string name="remezcla_cerrar_guardada">Close remix</string>
-    <string name="criatura_desbloqueada_titulo">Creature unlocked!</string>
-    <string name="criatura_desbloqueada_mensaje">You have unlocked %1$s!</string>
 </resources>

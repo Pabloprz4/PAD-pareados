@@ -1,0 +1,6 @@
+<resources>
+    <string name="recordatorios_canal_nombre">Ars reminders</string>
+    <string name="recordatorios_canal_descripcion">Reminders to keep discovering art in Ars</string>
+    <string name="recordatorio_mensaje">Come back to Ars to discover more art and complete your collection.</string>
+    <string name="recordatorio_sin_permiso">To receive the reminder, allow Ars notifications in Android settings.</string>
+</resources>

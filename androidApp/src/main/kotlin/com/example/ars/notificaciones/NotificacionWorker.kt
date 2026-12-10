@@ -20,9 +20,10 @@ class NotificacionWorker(
     workerParameters: WorkerParameters
 ) : CoroutineWorker(appContext, workerParameters) {
     override suspend fun doWork(): Result {
-        val titulo = inputData.getString("title") ?: return Result.failure()
-        val mensaje = inputData.getString("message") ?: return Result.failure()
         val rutaJson = inputData.getString("route") ?: return Result.failure()
+        // Usamos el idioma activo cuando llega el aviso, aunque haya cambiado desde que se programó.
+        val titulo = applicationContext.getString(R.string.recordatorio_titulo)
+        val mensaje = applicationContext.getString(R.string.recordatorio_mensaje)
 
         mostrarNotificacion(titulo, mensaje, rutaJson)
         return Result.success()

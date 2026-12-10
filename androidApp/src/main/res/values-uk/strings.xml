@@ -1,0 +1,6 @@
+<resources>
+    <string name="recordatorios_canal_nombre">Нагадування Ars</string>
+    <string name="recordatorios_canal_descripcion">Нагадування про мистецтво в Ars</string>
+    <string name="recordatorio_mensaje">Повертайтеся до Ars, щоб відкривати нові твори мистецтва й поповнювати колекцію.</string>
+    <string name="recordatorio_sin_permiso">Щоб отримувати нагадування, дозвольте сповіщення Ars у налаштуваннях Android.</string>
+</resources>

@@ -58,8 +58,8 @@
     <string name="mision_sin_pendientes">У вас немає невиконаних завдань у відвіданих музеях.</string>
     <string name="ajustes_titulo">Налаштування</string>
     <string name="ajustes_preferencias">Налаштування програми</string>
-    <string name="ajustes_notificaciones">Сповіщення про завдання</string>
-    <string name="ajustes_notificaciones_desc">Сповіщати при наближенні до музею або істоти</string>
+    <string name="ajustes_recordatorio_diario">Щоденне нагадування</string>
+    <string name="ajustes_recordatorio_diario_desc">Отримуйте нагадування, щоб повернутися до Ars і продовжити досліджувати мистецтво.</string>
     <string name="ajustes_tema_oscuro">Темна тема</string>
     <string name="ajustes_tema_oscuro_desc">Налаштування зовнішнього вигляду</string>
     <string name="ajustes_idioma">Мова</string>
@@ -193,6 +193,4 @@
     <string name="remezclas_error_cargar">Не вдалося завантажити ремікси.</string>
     <string name="remezcla_abrir_guardada">Відкрити ремікс: %1$s</string>
     <string name="remezcla_cerrar_guardada">Закрити ремікс</string>
-    <string name="criatura_desbloqueada_titulo">Істоту розблоковано!</string>
-    <string name="criatura_desbloqueada_mensaje">Ви розблокували %1$s!</string>
 </resources>

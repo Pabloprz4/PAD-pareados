@@ -14,6 +14,7 @@ import ars.shared.generated.resources.*
 import com.example.ars.features.settings.presentation.SettingsAction
 import com.example.ars.features.settings.presentation.SettingsUiState
 import com.example.ars.features.settings.presentation.SettingsViewModel
+import kotlinx.coroutines.flow.Flow
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -25,9 +26,12 @@ fun AjustesScreenRoot(
     correoCuenta: String?,
     cuentaCargando: Boolean,
     mensajeCuenta: StringResource?,
-    onCuentaClick: () -> Unit
+    onCuentaClick: () -> Unit,
+    estadoRecordatorio: Flow<Boolean>?,
+    onRecordatorioCambiado: (Boolean) -> Unit
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val recordatorioActivo = estadoRecordatorio?.collectAsStateWithLifecycle(initialValue = null)?.value
 
     AjustesScreen(
         state = state,
@@ -37,7 +41,9 @@ fun AjustesScreenRoot(
         correoCuenta = correoCuenta,
         cuentaCargando = cuentaCargando,
         mensajeCuenta = mensajeCuenta,
-        onCuentaClick = onCuentaClick
+        onCuentaClick = onCuentaClick,
+        recordatorioActivo = recordatorioActivo,
+        onRecordatorioCambiado = onRecordatorioCambiado
     )
 }
 
@@ -50,7 +56,9 @@ fun AjustesScreen(
     correoCuenta: String?,
     cuentaCargando: Boolean,
     mensajeCuenta: StringResource?,
-    onCuentaClick: () -> Unit
+    onCuentaClick: () -> Unit,
+    recordatorioActivo: Boolean?,
+    onRecordatorioCambiado: (Boolean) -> Unit
 ) {
     val coloresInterruptor = if (modoOscuro) {
         SwitchDefaults.colors()
@@ -101,31 +109,32 @@ fun AjustesScreen(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(Res.string.ajustes_notificaciones),
-                            style = MaterialTheme.typography.bodyLarge
-                        )
-                        Text(
-                            text = stringResource(Res.string.ajustes_notificaciones_desc),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                if (recordatorioActivo != null) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(Res.string.ajustes_recordatorio_diario),
+                                style = MaterialTheme.typography.bodyLarge
+                            )
+                            Text(
+                                text = stringResource(Res.string.ajustes_recordatorio_diario_desc),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Switch(
+                            checked = recordatorioActivo,
+                            onCheckedChange = onRecordatorioCambiado,
+                            colors = coloresInterruptor
                         )
                     }
-                    // pendiente
-                    Switch(
-                        checked = state.notificacionesMisiones,
-                        onCheckedChange = { onAction(SettingsAction.CambiarNotificaciones(it)) },
-                        colors = coloresInterruptor
-                    )
-                }
 
-                HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
+                    HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
+                }
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),

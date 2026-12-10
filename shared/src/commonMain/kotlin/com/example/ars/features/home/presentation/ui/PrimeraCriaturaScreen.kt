@@ -36,6 +36,8 @@ fun PrimeraCriaturaScreen(
     state: PrimeraCriaturaUiState,
     onAction: (PrimeraCriaturaAction) -> Unit
 ) {
+    val comprobandoPartida = state.cargando || state.eleccionCompletada
+    val mostrarSeleccion = !comprobandoPartida && state.opciones.isNotEmpty()
     val criaturaSeleccionada = state.opciones.firstOrNull {
         it.id == state.criaturaSeleccionadaId
     }
@@ -47,37 +49,42 @@ fun PrimeraCriaturaScreen(
             .verticalScroll(rememberScrollState())
             .padding(vertical = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        verticalArrangement = Arrangement.spacedBy(
+            16.dp,
+            if (mostrarSeleccion) Alignment.Top else Alignment.CenterVertically
+        )
     ) {
-        Text(
-            text = stringResource(Res.string.bienvenida_titulo),
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(horizontal = 20.dp)
-        )
-
-        Text(
-            text = stringResource(Res.string.bienvenida_subtitulo),
-            style = MaterialTheme.typography.bodyLarge,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(horizontal = 20.dp)
-        )
-
-        Text(
-            text = stringResource(Res.string.bienvenida_desc),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(horizontal = 20.dp)
-        )
-
-        if (state.cargando) {
+        // Esperamos a conocer la partida antes de mostrar la elección.
+        if (comprobandoPartida) {
             CircularProgressIndicator()
+            return@Column
         }
 
-        if (!state.cargando && !state.eleccionCompletada) {
+        if (mostrarSeleccion) {
+            Text(
+                text = stringResource(Res.string.bienvenida_titulo),
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(horizontal = 20.dp)
+            )
+
+            Text(
+                text = stringResource(Res.string.bienvenida_subtitulo),
+                style = MaterialTheme.typography.bodyLarge,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(horizontal = 20.dp)
+            )
+
+            Text(
+                text = stringResource(Res.string.bienvenida_desc),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(horizontal = 20.dp)
+            )
+
             LazyRow(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -138,7 +145,7 @@ fun PrimeraCriaturaScreen(
             )
 
             TextButton(
-                enabled = !state.cargando && !state.guardando,
+                enabled = !state.guardando,
                 onClick = {
                     onAction(PrimeraCriaturaAction.Reintentar)
                 }
@@ -147,10 +154,9 @@ fun PrimeraCriaturaScreen(
             }
         }
 
-        if (!state.eleccionCompletada) {
+        if (mostrarSeleccion) {
             Button(
                 enabled = criaturaSeleccionada != null &&
-                        !state.cargando &&
                         !state.guardando &&
                         state.error == null,
                 onClick = {

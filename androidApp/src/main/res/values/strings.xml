@@ -4,4 +4,5 @@
     <string name="recordatorios_canal_descripcion">Avisos para seguir descubriendo arte en Ars</string>
     <string name="recordatorio_titulo">Ars</string>
     <string name="recordatorio_mensaje">Puedes volver a Ars para seguir descubriendo arte y completar tu colección.</string>
+    <string name="recordatorio_sin_permiso">Para recibir el recordatorio, permite las notificaciones de Ars en los ajustes de Android.</string>
 </resources>

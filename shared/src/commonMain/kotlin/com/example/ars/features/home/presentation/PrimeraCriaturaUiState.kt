@@ -9,6 +9,5 @@ data class PrimeraCriaturaUiState(
     val criaturaSeleccionadaId: String? = null,
     val guardando: Boolean = false,
     val eleccionCompletada: Boolean = false,
-    val error: StringResource? = null,
-    val criaturaRecienDesbloqueada: Criatura? = null
+    val error: StringResource? = null
 )

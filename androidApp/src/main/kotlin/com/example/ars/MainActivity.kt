@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.LocaleList
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -25,12 +26,15 @@ import com.example.ars.core.storage.inicializarAlmacenamientoLocal
 class MainActivity : ComponentActivity() {
     private var toScreen by mutableStateOf<Route?>(null)
     private val lectorQr by lazy { LectorQrAndroid(this) }
-    private var leyendoQr = false
 
     private val solicitarPermiso = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
-    ) {
-        // Android guarda la decisión; el Worker comprueba el permiso antes de publicar.
+    ) { concedido ->
+        if (concedido) {
+            ProgramadorNotificaciones.programarRecordatorioDiario(applicationContext)
+        } else {
+            Toast.makeText(this, R.string.recordatorio_sin_permiso, Toast.LENGTH_SHORT).show()
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -41,6 +45,8 @@ class MainActivity : ComponentActivity() {
         inicializarAlmacenamientoLocal(applicationContext)
 
         toScreen = jsonToRoute(intent) // si la app estaba cerrada, el destino llega por aquí
+        ProgramadorNotificaciones.cancelarAvisoAnterior(applicationContext)
+        val estadoRecordatorio = ProgramadorNotificaciones.observarRecordatorioDiario(applicationContext)
         setContent {
             App(
                 toScreen = toScreen,
@@ -50,22 +56,10 @@ class MainActivity : ComponentActivity() {
                     intent?.removeExtra(EXTRA_TO_SCREEN)
                 },
                 onLeerQr = { leido, cancelado, error ->
-                    leyendoQr = true
-                    lectorQr.leer(
-                        {
-                            leyendoQr = false
-                            leido(it)
-                        },
-                        {
-                            leyendoQr = false
-                            cancelado()
-                        },
-                        {
-                            leyendoQr = false
-                            error()
-                        }
-                    )
+                    lectorQr.leer(leido, cancelado, error)
                 },
+                estadoRecordatorio = estadoRecordatorio,
+                onRecordatorioCambiado = ::cambiarRecordatorio,
                 onIdiomaCambiado = { idioma ->
                     val gestor = getSystemService(LocaleManager::class.java)
                     val idiomas = LocaleList.forLanguageTags(idioma)
@@ -82,34 +76,14 @@ class MainActivity : ComponentActivity() {
                 }
             )
         }
-        if (savedInstanceState == null &&
-            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
-            PackageManager.PERMISSION_GRANTED
-        ) {
-            solicitarPermiso.launch(Manifest.permission.POST_NOTIFICATIONS)
-        }
     }
 
-    override fun onStart() {
-        super.onStart()
-        // si vuelves antes de que salga el aviso, lo cancelamos
-        ProgramadorNotificaciones.cancelarRecordatorio(this)
-    }
-
-    override fun onStop() {
-        super.onStop()
-        // programamos al salir de la app, pero no por girar la pantalla
-        if (!isChangingConfigurations && !leyendoQr &&
-            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) ==
-            PackageManager.PERMISSION_GRANTED
-        ) {
-            ProgramadorNotificaciones.programarNotificacion(
-                context = applicationContext,
-                titulo = getString(R.string.recordatorio_titulo),
-                mensaje = getString(R.string.recordatorio_mensaje),
-                demoraSegundos = 5L,
-                destino = Route.Home
-            )
+    private fun cambiarRecordatorio(activar: Boolean) {
+        when {
+            !activar -> ProgramadorNotificaciones.cancelarRecordatorioDiario(applicationContext)
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED ->
+                ProgramadorNotificaciones.programarRecordatorioDiario(applicationContext)
+            else -> solicitarPermiso.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
     }
 

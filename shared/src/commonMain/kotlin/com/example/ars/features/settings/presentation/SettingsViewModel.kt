@@ -40,10 +40,6 @@ class SettingsViewModel : ViewModel() {
                     }
                 }
             }
-            is SettingsAction.CambiarNotificaciones -> {
-                // por ahora solo cambia el interruptor, el aviso se programa aparte
-                _state.update { it.copy(notificacionesMisiones = action.activadas) }
-            }
             is SettingsAction.CambiarIdioma -> {
                 guardarIdioma(action.nuevoIdioma)
             }

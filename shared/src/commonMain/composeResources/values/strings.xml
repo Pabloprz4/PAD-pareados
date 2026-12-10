@@ -58,8 +58,8 @@
     <string name="mision_sin_pendientes">No tienes misiones pendientes en los museos visitados.</string>
     <string name="ajustes_titulo">Configuración</string>
     <string name="ajustes_preferencias">Preferencias de la app</string>
-    <string name="ajustes_notificaciones">Notificaciones de misiones</string>
-    <string name="ajustes_notificaciones_desc">Avisar al estar cerca de un museo o criatura</string>
+    <string name="ajustes_recordatorio_diario">Recordatorio diario</string>
+    <string name="ajustes_recordatorio_diario_desc">Recibe un aviso para volver a Ars y seguir explorando.</string>
     <string name="ajustes_tema_oscuro">Tema oscuro</string>
     <string name="ajustes_tema_oscuro_desc">Ajustar apariencia visual</string>
     <string name="ajustes_idioma">Idioma</string>
@@ -193,6 +193,4 @@
     <string name="remezclas_error_cargar">No se han podido cargar las remezclas.</string>
     <string name="remezcla_abrir_guardada">Abrir remezcla: %1$s</string>
     <string name="remezcla_cerrar_guardada">Cerrar remezcla</string>
-    <string name="criatura_desbloqueada_titulo">¡Criatura desbloqueada!</string>
-    <string name="criatura_desbloqueada_mensaje">¡Has desbloqueado a %1$s!</string>
 </resources>

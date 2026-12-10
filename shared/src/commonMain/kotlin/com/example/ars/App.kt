@@ -64,6 +64,7 @@ import com.example.ars.features.museos.presentation.ui.ObrasConseguidasScreenRoo
 import com.example.ars.features.remezclas.presentation.RemezclasViewModel
 import com.example.ars.features.settings.presentation.SettingsAction
 import com.example.ars.features.settings.presentation.SettingsViewModel
+import kotlinx.coroutines.flow.Flow
 
 @Composable
 fun App(
@@ -77,7 +78,9 @@ fun App(
     ) -> Unit)? = null,
     onModoOscuroCambiado: (Boolean) -> Unit = {},
     onIdiomaCambiado: (String) -> Unit = {},
-    usarNavegacionLateral: Boolean = false
+    usarNavegacionLateral: Boolean = false,
+    estadoRecordatorio: Flow<Boolean>? = null,
+    onRecordatorioCambiado: (Boolean) -> Unit = {}
 
 ) {
     val settingsViewModel: SettingsViewModel = viewModel {
@@ -149,7 +152,9 @@ fun App(
                         toScreen = toScreen,
                         onDestinoAbierto = onDestinoAbierto,
                         onLeerQr = onLeerQr,
-                        usarNavegacionLateral = usarNavegacionLateral
+                        usarNavegacionLateral = usarNavegacionLateral,
+                        estadoRecordatorio = estadoRecordatorio,
+                        onRecordatorioCambiado = onRecordatorioCambiado
                     )
                 }
             }
@@ -169,7 +174,9 @@ private fun NavegacionArs(
     toScreen: Route?,
     onDestinoAbierto: () -> Unit,
     onLeerQr: (((String?) -> Unit, () -> Unit, () -> Unit) -> Unit)?,
-    usarNavegacionLateral: Boolean
+    usarNavegacionLateral: Boolean,
+    estadoRecordatorio: Flow<Boolean>?,
+    onRecordatorioCambiado: (Boolean) -> Unit
 ) {
     val estadoCuenta by cuentaViewModel.state.collectAsStateWithLifecycle()
     val navController = rememberNavController()
@@ -627,6 +634,8 @@ private fun NavegacionArs(
                                 correoCuenta = cuenta?.correo,
                                 cuentaCargando = estadoCuenta.cargando,
                                 mensajeCuenta = estadoCuenta.mensaje,
+                                estadoRecordatorio = estadoRecordatorio,
+                                onRecordatorioCambiado = onRecordatorioCambiado,
                                 onCuentaClick = {
                                     if (cuenta == null) {
                                         abrirCuenta()

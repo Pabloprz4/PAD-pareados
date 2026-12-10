@@ -2,40 +2,45 @@ package com.example.ars.notificaciones
 
 import android.content.Context
 import androidx.work.Data
-import androidx.work.ExistingWorkPolicy
-import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import com.example.ars.Route
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.serialization.json.Json
 
 object ProgramadorNotificaciones {
-    private const val RECORDATORIO = "recordatorio_vuelta"
+    private const val RECORDATORIO_DIARIO = "recordatorio_diario"
 
-    fun cancelarRecordatorio(context: Context) {
-        WorkManager.getInstance(context.applicationContext).cancelUniqueWork(RECORDATORIO)
-    }
+    fun observarRecordatorioDiario(context: Context) =
+        WorkManager.getInstance(context).getWorkInfosForUniqueWorkFlow(RECORDATORIO_DIARIO)
+            .map { trabajos -> trabajos.any { !it.state.isFinished } }
+            .distinctUntilChanged()
 
-    fun programarNotificacion(
-        context: Context,
-        titulo: String,
-        mensaje: String,
-        demoraSegundos: Long,
-        destino: Route = Route.Home
-    ) {
-        // guardamos la ruta como .json, el worker la recibirá luego
+    fun programarRecordatorioDiario(context: Context) {
         val datos = Data.Builder()
-            .putString("title", titulo)
-            .putString("message", mensaje)
-            .putString("route", Json.encodeToString<Route>(destino))
+            .putString("route", Json.encodeToString<Route>(Route.Home))
             .build()
-        // la espera es mínima, android puede lanzar el trabajo más tarde
-        val trabajo = OneTimeWorkRequestBuilder<NotificacionWorker>()
-            .setInitialDelay(demoraSegundos, TimeUnit.SECONDS)
+
+        // Esperamos al primer día y conservamos la programación si ya estaba activa.
+        val trabajo = PeriodicWorkRequestBuilder<NotificacionWorker>(1, TimeUnit.DAYS)
+            .setInitialDelay(1, TimeUnit.DAYS)
             .setInputData(datos)
             .build()
+        WorkManager.getInstance(context).enqueueUniquePeriodicWork(
+            RECORDATORIO_DIARIO,
+            ExistingPeriodicWorkPolicy.KEEP,
+            trabajo
+        )
+    }
 
-        // si ya había un aviso pendiente, lo sustituimos por este
-        WorkManager.getInstance(context.applicationContext).enqueueUniqueWork(RECORDATORIO, ExistingWorkPolicy.REPLACE, trabajo)
+    fun cancelarRecordatorioDiario(context: Context) {
+        WorkManager.getInstance(context).cancelUniqueWork(RECORDATORIO_DIARIO)
+    }
+
+    fun cancelarAvisoAnterior(context: Context) {
+        WorkManager.getInstance(context).cancelUniqueWork("recordatorio_vuelta")
     }
 }
