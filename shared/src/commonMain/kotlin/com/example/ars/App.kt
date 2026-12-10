@@ -1,6 +1,7 @@
 package com.example.ars
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -279,30 +280,34 @@ private fun NavegacionArs(
                 }
             }
 
-            Scaffold(
-                bottomBar = {
-                    if (!mostrandoBienvenida && !usarNavegacionLateral) {
-                        ArsNavigationBar(
-                            selectedItem = selectedItem,
-                            mostrarEscaner = onLeerQr != null,
-                            onItemSelected = seleccionarPestana
-                        )
+            BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+                val esHorizontal = maxWidth > maxHeight
+                val navegacionLateralEfectiva = usarNavegacionLateral || esHorizontal
+
+                Scaffold(
+                    bottomBar = {
+                        if (!mostrandoBienvenida && !navegacionLateralEfectiva) {
+                            ArsNavigationBar(
+                                selectedItem = selectedItem,
+                                mostrarEscaner = onLeerQr != null,
+                                onItemSelected = seleccionarPestana
+                            )
+                        }
                     }
-                }
-            ) { innerPadding ->
-                Row(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(innerPadding)
-                        .consumeWindowInsets(innerPadding)
-                ) {
-                    if (!mostrandoBienvenida && usarNavegacionLateral) {
-                        ArsNavigationRail(
-                            selectedItem = selectedItem,
-                            mostrarEscaner = onLeerQr != null,
-                            onItemSelected = seleccionarPestana
-                        )
-                    }
+                ) { innerPadding ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(innerPadding)
+                            .consumeWindowInsets(innerPadding)
+                    ) {
+                        if (!mostrandoBienvenida && navegacionLateralEfectiva) {
+                            ArsNavigationRail(
+                                selectedItem = selectedItem,
+                                mostrarEscaner = onLeerQr != null,
+                                onItemSelected = seleccionarPestana
+                            )
+                        }
 
                     NavHost(
                         navController = navController,
@@ -677,4 +682,5 @@ private fun NavegacionArs(
             }
         }
     }
+}
 }
